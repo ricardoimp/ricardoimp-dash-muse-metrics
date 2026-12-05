@@ -195,6 +195,29 @@ footer p{text-align:center;font-size:12px;color:var(--dim);margin:0}
   </div>
 </section>
 
+<!-- Métricas por período -->
+<section class="card">
+  <h2><span class="ico">📅</span> Métricas por período</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="Período">
+    <button type="button" class="period-btn" data-period="30" style="border:1px solid var(--border);background:var(--accent);color:#fff;border-radius:999px;padding:8px 16px;font-family:Sora,sans-serif;font-size:13px;font-weight:700;cursor:pointer">30 dias</button>
+    <button type="button" class="period-btn" data-period="60" style="border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;font-family:Sora,sans-serif;font-size:13px;font-weight:700;cursor:pointer">60 dias</button>
+    <button type="button" class="period-btn" data-period="90" style="border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;font-family:Sora,sans-serif;font-size:13px;font-weight:700;cursor:pointer">90 dias</button>
+    <button type="button" class="period-btn" data-period="120" style="border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;font-family:Sora,sans-serif;font-size:13px;font-weight:700;cursor:pointer">120 dias</button>
+  </div>
+  <p class="small" id="period-label">Últimos 30 dias · até 05 de dez. de 2026</p>
+  <div class="kpi-grid" style="margin-top:10px">
+    <div class="kpi"><div class="lbl">Views</div><div class="val" id="m-views">138.919</div></div>
+    <div class="kpi"><div class="lbl">Viewers</div><div class="val" id="m-viewers">50.887</div></div>
+    <div class="kpi"><div class="lbl">Accounts engaged</div><div class="val" id="m-engaged">2.328</div></div>
+    <div class="kpi"><div class="lbl">Content interactions</div><div class="val" id="m-interactions">4.331</div></div>
+    <div class="kpi"><div class="lbl">Profile visits</div><div class="val" id="m-visits">8.354</div></div>
+    <div class="kpi"><div class="lbl">Bio link taps</div><div class="val" id="m-bio">14</div></div>
+    <div class="kpi"><div class="lbl">Likes</div><div class="val" id="m-likes">3.319</div></div>
+    <div class="kpi"><div class="lbl">Shares</div><div class="val" id="m-shares">199</div></div>
+  </div>
+  <p class="analysis" id="period-note">Views de seguidores: 62.694 · Views de não seguidores: 76.213. Viewers e Accounts engaged são contagens únicas no período — por isso não somam de um período para o outro.</p>
+</section>
+
 <!-- 3. Crescimento de seguidores -->
 <section class="card">
   <h2><span class="ico">📈</span> Crescimento de seguidores</h2>
@@ -500,5 +523,33 @@ footer p{text-align:center;font-size:12px;color:var(--dim);margin:0}
 </footer>
 
 </div>
+<script>
+var PERIODS = {
+  "30": {label: "Últimos 30 dias · até 05 de dez. de 2026", views: "138.919", viewers: "50.887", engaged: "2.328", interactions: "4.331", visits: "8.354", bio: "14", likes: "3.319", shares: "199", note: "Views de seguidores: 62.694 · Views de não seguidores: 76.213. Viewers e Accounts engaged são contagens únicas no período — por isso não somam de um período para o outro."},
+  "60": {label: "60 dias · 06 de out. a 05 de dez. de 2026", views: "210.375", viewers: "64.139", engaged: "4.196", interactions: "8.166", visits: "9.773", bio: "19", likes: "6.312", shares: "277", note: "Views de seguidores: 109.412 · Views de não seguidores: 100.942. Viewers e Accounts engaged são contagens únicas no período — por isso não somam de um período para o outro."},
+  "90": {label: "Últimos 90 dias · até 05 de dez. de 2026", views: "267.990", viewers: "72.559", engaged: "5.061", interactions: "10.340", visits: "10.782", bio: "23", likes: "7.892", shares: "345", note: "Views de seguidores: 151.325 · Views de não seguidores: 116.620. Viewers e Accounts engaged são contagens únicas no período — por isso não somam de um período para o outro."},
+  "120": {label: "120 dias · 07 de ago. a 05 de dez. de 2026", views: "322.398", viewers: "75.870", engaged: "5.156", interactions: "11.911", visits: "11.454", bio: "28", likes: "8.951", shares: "403", note: "Views de seguidores: 193.902 · Views de não seguidores: 128.444. Viewers e Accounts engaged são contagens únicas no período — por isso não somam de um período para o outro."}
+};
+document.querySelectorAll(".period-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var d = PERIODS[btn.getAttribute("data-period")];
+    document.getElementById("period-label").textContent = d.label;
+    document.getElementById("m-views").textContent = d.views;
+    document.getElementById("m-viewers").textContent = d.viewers;
+    document.getElementById("m-engaged").textContent = d.engaged;
+    document.getElementById("m-interactions").textContent = d.interactions;
+    document.getElementById("m-visits").textContent = d.visits;
+    document.getElementById("m-bio").textContent = d.bio;
+    document.getElementById("m-likes").textContent = d.likes;
+    document.getElementById("m-shares").textContent = d.shares;
+    document.getElementById("period-note").textContent = d.note;
+    document.querySelectorAll(".period-btn").forEach(function(b){
+      var active = b === btn;
+      b.style.background = active ? "var(--accent)" : "var(--surface)";
+      b.style.color = active ? "#fff" : "var(--text)";
+    });
+  });
+});
+</script>
 </body>
 </html>

@@ -4,105 +4,481 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard Instagram @ricardoimp</title>
-<meta name="description" content="Dashboard do Instagram @ricardoimp — perfil, audiência, performance de 28 dias, feed, stories e próximos passos. Dados de 5 de dezembro de 2026.">
+<meta name="description" content="Dashboard do Instagram @ricardoimp — perfil, audiência, performance de 28 dias, feed, stories, diagnóstico e próximos passos. Dados de 5 de dezembro de 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#f3f4f6}
-.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
-header{margin-bottom:18px} h1{font-size:28px;margin:0 0 6px} .sub{color:#9ca3af;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.card{background:#1a1d24;border:1px solid #2a2f3a;border-radius:16px;padding:18px}
-.card h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9ca3af;margin:0 0 10px}
-.big{font-size:28px;font-weight:800} .row{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
-.num{font-size:20px;font-weight:800} .lbl{font-size:12px;color:#9ca3af}
-p,li{line-height:1.6;font-size:15px} ul{margin:8px 0 0;padding-left:20px}
-.up{color:#4ade80} .down{color:#f87171} .full{grid-column:1/-1}
-footer{color:#9ca3af;font-size:13px;margin-top:20px;line-height:1.6}
-a{color:#93c5fd}
+:root{
+  --bg:#f4f1ec; --surface:#fffdf9; --surface2:#ede8e0; --text:#1d1a16; --dim:#6f675c;
+  --border:#ddd5c8; --accent:#e8481f; --accent-soft:#fdeee9; --amber:#b97a08; --amber-soft:#fdf3dd;
+  --green:#1d8a4e; --green-soft:#e3f4e9; --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3,.num,.big{font-family:"Sora",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:768px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:16px}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+h2{font-size:15px;font-weight:700;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+h2 .ico{font-size:15px}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+.dim{color:var(--dim)}
+.small{font-size:12px;color:var(--dim)}
+.analysis{font-size:14px;color:var(--dim);margin-top:14px}
+.badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.pos{color:var(--green);background:var(--green-soft)}
+.badge.neg{color:var(--accent);background:var(--accent-soft)}
+/* 1 Perfil */
+.profile-top{display:flex;gap:14px;align-items:center}
+.avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Sora",sans-serif;font-size:20px;font-weight:800}
+.profile-top h1{font-size:20px;font-weight:800;margin:0;line-height:1.25}
+.verified{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;line-height:18px;text-align:center;vertical-align:2px;margin-left:4px}
+.profile-sub{font-size:14px;color:var(--dim);margin-top:2px}
+.counts{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+.counts .n{font-family:"Sora",sans-serif;font-weight:700}
+.counts .l{color:var(--dim);font-size:14px}
+.divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+.bio{font-size:14px;line-height:1.6}
+.bio-link{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--accent)}
+.profile-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.btn-update{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:8px 18px;font-family:"Sora",sans-serif;font-size:13px;font-weight:700;cursor:default}
+.static-note{font-size:12px;color:var(--dim);margin-top:10px}
+/* 2 KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:1024px){.kpi-grid{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--surface2);border-radius:12px;padding:16px}
+.kpi .lbl{font-size:12px;font-weight:500;text-transform:uppercase;color:var(--dim);letter-spacing:.02em}
+.kpi .val{font-family:"Sora",sans-serif;font-size:26px;font-weight:800;margin:6px 0}
+.kpi .sub{font-size:12px;color:var(--dim)}
+/* 3 Crescimento */
+.growth-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:560px){.growth-stats{grid-template-columns:1fr}}
+.growth-stats .big{font-size:30px;font-weight:800}
+.growth-stats .mid{font-size:20px;font-weight:700}
+.growth-stats .lbl{font-size:13px;color:var(--dim);margin-top:2px}
+.notice{background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--dim);margin-top:14px}
+/* 4 Visualizações */
+.view-hero{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.view-hero .big{font-size:30px;font-weight:800}
+.view-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media (max-width:560px){.view-rows{grid-template-columns:1fr}}
+.view-rows .mid{font-size:20px;font-weight:700}
+.view-rows .lbl{font-size:13px;color:var(--dim)}
+.splitbar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:16px}
+.splitbar .seg-a{width:44%;background:var(--accent)}
+.splitbar .seg-b{width:56%;background:var(--amber)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--dim)}
+.legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+/* 5/6 barras */
+.bar-row{margin-bottom:14px}
+.bar-row:last-of-type{margin-bottom:0}
+.bar-head{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.bar-head .name{font-weight:600}
+.bar-head .vals{color:var(--dim);white-space:nowrap}
+.bar-track{height:8px;background:var(--surface2);border-radius:999px;margin-top:6px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:999px}
+.bar-fill.amber{background:var(--amber)}
+/* 6 strip */
+.totals{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:1px solid var(--border);padding-top:16px;margin-top:20px;gap:8px}
+.totals .num{font-size:18px;font-weight:700}
+.totals .num.amber{color:var(--amber)}
+.totals .lbl{font-size:12px;color:var(--dim)}
+/* 7 grids */
+.two-col{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:1024px){.two-col{grid-template-columns:1fr 1fr}}
+.subhead{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--dim);margin:16px 0 8px}
+.subhead:first-of-type{margin-top:0}
+.age-row,.time-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
+.age-row .lab,.time-row .lab{width:112px;flex:0 0 112px}
+.time-row .lab{width:112px}
+.age-row .track,.time-row .track{flex:1;height:8px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.age-row .fill{height:100%;background:var(--accent);border-radius:999px}
+.time-row .fill{height:100%;background:var(--amber);border-radius:999px}
+.age-row .val,.time-row .val{width:52px;text-align:right;font-weight:600;white-space:nowrap}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px}
+.cols2 div{padding:2px 0}
+.highlight{font-family:"Sora",sans-serif;font-size:24px;font-weight:800;margin:4px 0 14px}
+/* 8 ritmo */
+.rhythm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:1024px){.rhythm-grid{grid-template-columns:repeat(4,1fr)}}
+.rhythm .val{font-size:20px;font-weight:700}
+.rhythm .lbl{font-size:12px;color:var(--dim);margin-top:2px}
+.rhythm .badge{margin-top:6px}
+/* 9 posts/stories */
+.post-item{padding:12px 0;border-bottom:1px solid var(--border)}
+.post-item:first-of-type{padding-top:0}
+.post-item:last-of-type{border-bottom:none}
+.post-item .cap{font-size:14px}
+.post-item .meta{font-size:12px;color:var(--dim);margin-top:4px}
+.posts-foot{border-top:1px solid var(--border);padding-top:12px;margin-top:16px;font-size:14px;color:var(--dim)}
+.story-stats{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:14px}
+.story-stats .big{font-size:30px;font-weight:800}
+.story-stats .mid{font-size:20px;font-weight:700}
+.story-stats .lbl{font-size:13px;color:var(--dim)}
+.story-item{background:var(--surface2);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.story-item .txt{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story-item .views{font-size:12px;font-weight:600;color:var(--dim);white-space:nowrap}
+/* 10 diagnóstico */
+.diag-item{display:flex;gap:12px;margin-bottom:14px}
+.diag-item:last-child{margin-bottom:0}
+.diag-item .ic{font-size:18px;line-height:1.4;flex:0 0 18px;text-align:center}
+.diag-item .t{font-size:14px;font-weight:700}
+.diag-item .b{font-size:14px;color:var(--dim)}
+/* 11 próximos passos */
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:12px;margin-bottom:12px;font-size:14px;align-items:flex-start}
+.steps li:last-child{margin-bottom:0}
+.steps .n{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:"Sora",sans-serif}
+/* 12 footer */
+footer p{text-align:center;font-size:12px;color:var(--dim);margin:0}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171512;--surface:#221f1b;--surface2:#2e2a24;--text:#f2ede6;--dim:#a89e90;--border:#3a342c;--accent-soft:#3a1f16;--amber-soft:#3a2f14;--green-soft:#173d27}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<h1>@ricardoimp — Ricardo Impellizieri</h1>
-<div class="sub">Verificado • Criador • Público<br>Tecnologia &amp; Governo 🇧🇷 — Construo empresas enquanto viajo o mundo<br>7 empresas • 2 vendidas • 40 países visitados • Negócios, viagens e liberdade<br>Link: saiba-mais.ai</div>
-<div class="row">
-<div><div class="num">64.704</div><div class="lbl">seguidores</div></div>
-<div><div class="num">301</div><div class="lbl">seguindo</div></div>
-<div><div class="num">2.852</div><div class="lbl">posts</div></div>
-<div><div class="num">14</div><div class="lbl">toques no link da bio / 30 dias</div></div>
+
+<!-- 1. Perfil -->
+<section class="card">
+  <div class="profile-top">
+    <div class="avatar">RI</div>
+    <div>
+      <h1>Ricardo Impellizieri<span class="verified">✓</span></h1>
+      <div class="profile-sub">@ricardoimp · Conta de criador · Brasil</div>
+    </div>
+  </div>
+  <div class="counts">
+    <div><span class="n">64.704</span> <span class="l">seguidores</span></div>
+    <div><span class="n">301</span> <span class="l">seguindo</span></div>
+    <div><span class="n">2.852</span> <span class="l">publicações</span></div>
+  </div>
+  <hr class="divider">
+  <p class="bio">Tecnologia &amp; Governo 🇧🇷<br>
+  ✈️ Construo empresas enquanto viajo o mundo<br>
+  🏆 7 empresas • 2 vendidas<br>
+  🌎 40 países visitados<br>
+  👇🏼 Negócios, viagens e liberdade.</p>
+  <a class="bio-link" href="http://saiba-mais.ai">👉🏼 Saiba mais — saiba-mais.ai</a>
+  <div class="profile-foot">
+    <span class="small">Dados atualizados em 05 de dez., 10:24 · Atualização automática toda manhã</span>
+    <button class="btn-update" type="button" disabled title="Versão estática — este botão não atualiza os dados">Atualizar</button>
+  </div>
+  <p class="static-note">Versão estática: o botão “Atualizar” acima é apenas visual e não busca novos dados.</p>
+</section>
+
+<!-- 2. KPIs 28 dias -->
+<section class="card">
+  <h2><span class="ico">📊</span> KPIs · 28 dias</h2>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">Seguidores</div>
+      <div class="val">64,7 mil</div>
+      <div class="sub">+695 em 28 dias</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Visualizações · 28d</div>
+      <div class="val">137,4 mil</div>
+      <span class="badge pos">+90,0%</span>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Interações · 28d</div>
+      <div class="val">4,2 mil</div>
+      <span class="badge pos">+13,1%</span>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Visitas ao perfil · 28d</div>
+      <div class="val">8,3 mil</div>
+      <span class="badge pos">+477,1%</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Crescimento de seguidores -->
+<section class="card">
+  <h2><span class="ico">📈</span> Crescimento de seguidores</h2>
+  <div class="growth-stats">
+    <div>
+      <div class="big">+695</div>
+      <div class="lbl">novos seguidores em 28 dias</div>
+      <span class="badge pos">+31,4%</span>
+    </div>
+    <div>
+      <div class="mid">+146</div>
+      <div class="lbl">nos últimos 7 dias</div>
+    </div>
+    <div>
+      <div class="mid">64.708</div>
+      <div class="lbl">seguidores ativos na conta</div>
+    </div>
+  </div>
+  <div class="notice">O gráfico de evolução aparece aqui a partir da próxima atualização — o histórico de seguidores é registrado a cada leitura diária.</div>
+</section>
+
+<!-- 4. Visualizações -->
+<section class="card">
+  <h2><span class="ico">👁️</span> Visualizações · últimos 28 dias</h2>
+  <div class="view-hero">
+    <span class="big">137.405</span>
+    <span class="badge pos">+90,0%</span>
+  </div>
+  <div class="view-rows">
+    <div>
+      <div class="mid">50.670</div>
+      <div class="lbl">espectadores únicos <span class="badge pos">+243,4%</span></div>
+    </div>
+    <div>
+      <div class="mid">135.306</div>
+      <div class="lbl">visualizações orgânicas</div>
+    </div>
+  </div>
+  <div class="splitbar" role="img" aria-label="44% das visualizações de seguidores e 56% de não seguidores">
+    <div class="seg-a"></div><div class="seg-b"></div>
+  </div>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--accent)"></span>Seguidores: 59.677 (44%)</span>
+    <span><span class="dot" style="background:var(--amber)"></span>Não seguidores: 75.617 (56%)</span>
+  </div>
+  <p class="analysis">A maior parte das visualizações veio de quem não segue o perfil, puxada por anúncios e stories. O feed contribuiu pouco: só 5.142 visualizações em 28 dias.</p>
+</section>
+
+<!-- 5. Desempenho por formato -->
+<section class="card">
+  <h2><span class="ico">🎬</span> Desempenho por formato · 28 dias</h2>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Anúncios</span><span class="vals">63.728 visualizações · 2.294 interações</span></div>
+    <div class="bar-track"><div class="bar-fill amber" style="width:100%"></div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Stories</span><span class="vals">58.456 visualizações · 1.543 interações</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:91.7%"></div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Feed</span><span class="vals">5.142 visualizações · 261 interações</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:8.1%"></div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Carrossel</span><span class="vals">4.498 visualizações</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:7.1%"></div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Reels</span><span class="vals">3.470 visualizações · 141 interações</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:5.4%"></div></div>
+  </div>
+  <p class="analysis">Anúncios e stories concentram quase 90% das visualizações. Feed e reels, os formatos que constroem audiência orgânica, somam menos de 9 mil visualizações no período.</p>
+</section>
+
+<!-- 6. Interações -->
+<section class="card">
+  <h2><span class="ico">💬</span> Interações · últimos 30 dias</h2>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Curtidas</span><span class="vals">3.319</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Respostas a stories</span><span class="vals">407</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:12.3%"></div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Compartilhamentos</span><span class="vals">199</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:6.0%"></div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Salvamentos</span><span class="vals">86</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:2.6%"></div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-head"><span class="name">Comentários</span><span class="vals">57</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:1.7%"></div></div>
+  </div>
+  <div class="totals">
+    <div><div class="num">4.331</div><div class="lbl">interações totais</div></div>
+    <div><div class="num">2.328</div><div class="lbl">contas engajadas</div></div>
+    <div><div class="num amber">14</div><div class="lbl">cliques no link da bio</div></div>
+  </div>
+  <p class="analysis">O engajamento é quase todo curtida: comentários (57) e salvamentos (86) são raros, e só 14 pessoas clicaram no link da bio em 30 dias, apesar de 8.354 visitas ao perfil.</p>
+</section>
+
+<!-- 7. Audiência + horários -->
+<div class="two-col">
+  <section class="card">
+    <h2><span class="ico">👥</span> Quem é a audiência</h2>
+    <div class="subhead">Faixa etária</div>
+    <div class="age-row"><span class="lab">25–34 anos</span><span class="track"><span class="fill" style="display:block;width:30.2%"></span></span><span class="val">30,2%</span></div>
+    <div class="age-row"><span class="lab">35–44 anos</span><span class="track"><span class="fill" style="display:block;width:21.6%"></span></span><span class="val">21,6%</span></div>
+    <div class="age-row"><span class="lab">45–54 anos</span><span class="track"><span class="fill" style="display:block;width:17.8%"></span></span><span class="val">17,8%</span></div>
+    <div class="age-row"><span class="lab">55–64 anos</span><span class="track"><span class="fill" style="display:block;width:12.2%"></span></span><span class="val">12,2%</span></div>
+    <div class="age-row"><span class="lab">65+ anos</span><span class="track"><span class="fill" style="display:block;width:10.8%"></span></span><span class="val">10,8%</span></div>
+    <div class="subhead">Gênero</div>
+    <p style="font-size:14px">Feminino: 44,9% / Masculino: 29,0% / Não informado: 26,1%</p>
+    <div class="subhead">Países</div>
+    <div class="cols2">
+      <div>Brasil <strong>87,2%</strong></div>
+      <div>Estados Unidos <strong>3,8%</strong></div>
+      <div>Itália <strong>3,4%</strong></div>
+      <div>Argentina <strong>1,0%</strong></div>
+      <div>Índia <strong>0,5%</strong></div>
+    </div>
+    <div class="subhead">Cidades</div>
+    <div class="cols2">
+      <div>São Paulo <strong>8,9%</strong></div>
+      <div>Rio de Janeiro <strong>4,4%</strong></div>
+      <div>Salvador <strong>1,7%</strong></div>
+      <div>Belo Horizonte <strong>1,3%</strong></div>
+      <div>Fortaleza <strong>1,3%</strong></div>
+    </div>
+    <p class="analysis">Audiência adulta e brasileira: mais da metade tem entre 25 e 44 anos e 87,2% está no Brasil, com São Paulo e Rio de Janeiro na frente.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="ico">🕕</span> Melhores horários</h2>
+    <div class="highlight">18h–21h, todos os dias</div>
+    <div class="time-row"><span class="lab">Segunda</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="val">13,5 mil</span></div>
+    <div class="time-row"><span class="lab">Domingo</span><span class="track"><span class="fill" style="display:block;width:99.2%"></span></span><span class="val">13,4 mil</span></div>
+    <div class="time-row"><span class="lab">Terça</span><span class="track"><span class="fill" style="display:block;width:98.8%"></span></span><span class="val">13,4 mil</span></div>
+    <div class="time-row"><span class="lab">Quarta</span><span class="track"><span class="fill" style="display:block;width:98.6%"></span></span><span class="val">13,3 mil</span></div>
+    <div class="time-row"><span class="lab">Quinta</span><span class="track"><span class="fill" style="display:block;width:97.8%"></span></span><span class="val">13,2 mil</span></div>
+    <p class="analysis">O pico de seguidores online é sempre entre 18h e 21h. De madrugada, entre 3h e 6h, o vale é profundo: cerca de 2,8 mil seguidores online.</p>
+  </section>
 </div>
-</header>
 
-<div class="grid">
-<section class="card"><h2>Audiência</h2>
-<p>🇧🇷 <strong>87,2%</strong> Brasil • 3,8% EUA • 3,4% Itália<br>
-👩 <strong>44,9%</strong> mulheres • 👨 29,0% homens • 26,1% sem gênero identificado<br>
-🎂 <strong>25–34 anos: 30,2%</strong> — maior grupo; 35–44: 21,6%; 45–54: 17,8%<br>
-📍 São Paulo 4.972 • Rio de Janeiro 2.496 • Salvador 952 • Belo Horizonte 741 • Fortaleza 736<br>
-🗣️ 90,1% português • 6,9% inglês</p>
-<p><strong>Melhor horário para postar: 18h–21h</strong>, todos os dias. Segunda: 13.537 seguidores online em média; domingo: 13.430.</p>
+<!-- 8. Ritmo recente -->
+<section class="card">
+  <h2><span class="ico">📉</span> Ritmo recente · últimos 7 dias</h2>
+  <div class="rhythm-grid">
+    <div class="rhythm">
+      <div class="val">24.055</div>
+      <div class="lbl">Visualizações</div>
+      <span class="badge neg">−71,7%</span>
+    </div>
+    <div class="rhythm">
+      <div class="val">799</div>
+      <div class="lbl">Interações</div>
+      <span class="badge neg">−71,1%</span>
+    </div>
+    <div class="rhythm">
+      <div class="val">1.091</div>
+      <div class="lbl">Visitas ao perfil</div>
+      <span class="badge neg">−84,3%</span>
+    </div>
+    <div class="rhythm">
+      <div class="val">146</div>
+      <div class="lbl">Novos seguidores</div>
+    </div>
+  </div>
+  <p class="analysis">Depois do pico de 21 a 25 de novembro, todos os indicadores caíram forte na última semana — visualizações, interações e visitas ao perfil recuaram mais de 70%.</p>
 </section>
 
-<section class="card"><h2>Performance • 28 dias</h2>
-<p><strong>Views:</strong> 135.290 <span class="up">+91,1%</span><br>
-<strong>Viewers:</strong> 50.670 <span class="up">+243,4%</span><br>
-<strong>Content interactions:</strong> 4.239 <span class="up">+13,1%</span><br>
-<strong>Profile visits:</strong> 8.310 <span class="up">+477,1%</span><br>
-<strong>Net followers:</strong> +695 <span class="up">+31,4%</span> (+1,1%)</p>
-<p>Total com Facebook: 137.389 Views.</p>
-</section>
+<!-- 9. Posts + stories -->
+<div class="two-col">
+  <section class="card">
+    <h2><span class="ico">📰</span> Posts recentes do feed</h2>
+    <div class="post-item">
+      <div class="cap">Quem vê o resultado nem sempre conhece o começo.</div>
+      <div class="meta">Foto · 3 dez 2026 · 25 curtidas · 2 comentários</div>
+    </div>
+    <div class="post-item">
+      <div class="cap">Ano passado em dezembro eu estava passando o Ano Novo em Marrakesh…</div>
+      <div class="meta">Carrossel · 30 nov 2026 · 6 curtidas · 0 comentários</div>
+    </div>
+    <div class="post-item">
+      <div class="cap">Entre um compromisso e outro… a vida acontece.</div>
+      <div class="meta">Foto · 24 nov 2026 · 20 curtidas · 0 comentários</div>
+    </div>
+    <div class="post-item">
+      <div class="cap">🚇 UMA ESTAÇÃO DE METRÔ OU UM BAR SECRETO? 🍸</div>
+      <div class="meta">Vídeo · 22 nov 2026 · 54 curtidas · 2 comentários</div>
+    </div>
+    <div class="post-item">
+      <div class="cap">Olha ai! 👀</div>
+      <div class="meta">Foto · 21 nov 2026 · 16 curtidas · 0 comentários</div>
+    </div>
+    <div class="post-item">
+      <div class="cap">Primeiro dia de praia do cidadão e já curtiu e fez amizades 🤣</div>
+      <div class="meta">Carrossel · 21 nov 2026 · 25 curtidas · 1 comentário</div>
+    </div>
+    <div class="post-item">
+      <div class="cap">Banff não é só um destino bonito. É o tipo de lugar que te lembra por que vale a pena viver experiências de verdade.</div>
+      <div class="meta">Carrossel · 21 nov 2026 · 13 curtidas · 0 comentários</div>
+    </div>
+    <div class="post-item">
+      <div class="cap">Tem gente que passa a vida seguindo novos caminhos. Eu prefiro descobrir até onde eles podem me levar. 🐎</div>
+      <div class="meta">Foto · 17 nov 2026 · 7 curtidas · 0 comentários</div>
+    </div>
+    <div class="posts-foot">Média do feed na amostra recente: 15,1 curtidas por post.</div>
+  </section>
 
-<section class="card"><h2>Pico e esfriamento</h2>
-<p>Pico <strong>21–25 de novembro</strong>: 17.827 Views em 24/11 e 11.943 Viewers no mesmo dia.</p>
-<p>Últimos 7 dias: Views 23.677 <span class="down">-71,8%</span>, Viewers 4.349 <span class="down">-90,5%</span>, Content interactions 799 <span class="down">-71,1%</span>, Profile visits 1.108 <span class="down">-84,0%</span>, Net followers +146.</p>
-<p>O pico foi impulsionado, não um viral orgânico do feed.</p>
-</section>
-
-<section class="card"><h2>Views por formato • 28 dias</h2>
-<p>Ads: <strong>63.728</strong><br>Stories: <strong>58.435</strong><br>Feed: <strong>5.140</strong> • Reels: <strong>3.470</strong> • Carrossel: <strong>4.498</strong></p>
-<p>Não-seguidores: 75.617 Views • Seguidores: 59.661 Views<br>
-Interações: Ads 2.294 • Stories 1.543 • Feed 261 • Reels 141</p>
-</section>
-
-<section class="card"><h2>Feed • 61 posts recentes</h2>
-<p><strong>30 vídeos • 16 fotos • 15 carrosséis</strong><br>
-Média: <strong>15,1 Likes</strong> e 1,4 comentários por post</p>
-<p>Top: 112 Likes — foto em Los Angeles (3 mai 2025)<br>
-54 Likes — reel de Buenos Aires (22 nov)<br>
-53 Likes — reel do Pix (10 out)<br>
-36 Likes — reel de Lisboa</p>
-<p>Temas: viagem / lifestyle, motivação / empreendedorismo, Pix o cachorro, governo / negócios / luxo.<br>
-Hashtags mais usadas: #photography (23), #trip (18), #instagood (10), #instagram (9), #viagem (7).</p>
-</section>
-
-<section class="card"><h2>Stories</h2>
-<p><strong>78–113 views</strong> por story — menos de 0,2% da base.<br>
-10 stories ativos em 3–4 dez, bastidor solto, sem gancho, enquete ou CTA.</p>
-<p>Em 30 dias: Views 138.919 • Viewers 50.887 • Accounts engaged 2.328 • Content interactions 4.331 (Likes 3.319, Comments 57, Saves 86, Shares 199, Replies 407) • Profile visits 8.354 • Bio link taps 14 • Contact button taps 0.</p>
-</section>
-
-<section class="card"><h2>O que funciona</h2>
-<ul><li>Bio com autoridade real + conta verificada</li><li>Público adulto brasileiro, com poder de compra</li><li>Pix como personagem — supera a média</li><li>Rede forte em IA e negócios</li></ul>
-</section>
-
-<section class="card"><h2>O que não funciona</h2>
-<ul><li>Feed com engajamento muito baixo para 64 mil seguidores</li><li>Dependência de Ads + Stories</li><li>Bio não converte: 8.354 visitas, 14 cliques</li><li>Stories com 78–113 views</li><li>Hashtags genéricas: #photography, #instagood, #trip</li></ul>
-</section>
-
-<section class="card full"><h2>Próximos passos</h2>
-<ul>
-<li><strong>Bio com oferta, não só identidade</strong> — 1% de clique já seriam 80 toques, não 14.</li>
-<li><strong>Reels de 1 tese por vídeo, 18h–21h</strong>, gancho nos 3 primeiros segundos.</li>
-<li><strong>Pix como série fixa</strong> — é o único conteúdo que consistentemente supera a média.</li>
-<li><strong>Stories em sequência, 3–5 por dia</strong>, com começo, meio e fim e uma pergunta/enquete.</li>
-</ul>
-</section>
+  <section class="card">
+    <h2><span class="ico">✨</span> Stories ativos agora</h2>
+    <div class="story-stats">
+      <div>
+        <div class="big">11</div>
+        <div class="lbl">stories no ar</div>
+      </div>
+      <div>
+        <div class="mid">13–116</div>
+        <div class="lbl">espectadores por story</div>
+      </div>
+    </div>
+    <div class="story-item"><span class="txt">MARRENTA</span><span class="views">👁 116</span></div>
+    <div class="story-item"><span class="txt">Bóra lá…</span><span class="views">👁 107</span></div>
+    <div class="story-item"><span class="txt">Eitaa!…</span><span class="views">👁 102</span></div>
+    <div class="story-item"><span class="txt">Hoje acordei…</span><span class="views">👁 100</span></div>
+    <div class="story-item"><span class="txt">QUERER É PODER</span><span class="views">👁 94</span></div>
+    <div class="story-item"><span class="txt">Story sem legenda</span><span class="views">👁 92</span></div>
+    <p class="analysis">Onze stories no ar e nenhum passa de 116 espectadores — menos de 0,2% da base de seguidores. São bastidores soltos, sem gancho, enquete ou chamada para ação.</p>
+  </section>
 </div>
 
+<!-- 10. Diagnóstico -->
+<section class="card">
+  <h2><span class="ico">🔍</span> Diagnóstico</h2>
+  <div class="diag-item">
+    <span class="ic" style="color:var(--green)">✅</span>
+    <div><div class="t">Visualizações em forte alta nos últimos 28 dias</div><div class="b">Foram 137.405 visualizações, 90,0% acima do período anterior, com 50.670 espectadores únicos.</div></div>
+  </div>
+  <div class="diag-item">
+    <span class="ic" style="color:var(--amber)">⚠️</span>
+    <div><div class="t">Ritmo recente despencou na última semana</div><div class="b">Nos últimos 7 dias as visualizações caíram 71,7% e as visitas ao perfil, 84,3%.</div></div>
+  </div>
+  <div class="diag-item">
+    <span class="ic" style="color:var(--amber)">⚠️</span>
+    <div><div class="t">Stories lideram em volume, mas com poucos espectadores</div><div class="b">Stories somaram 58.456 visualizações em 28 dias, mas cada story ativo tem só de 13 a 116 espectadores.</div></div>
+  </div>
+  <div class="diag-item">
+    <span class="ic" style="color:var(--amber)">⚠️</span>
+    <div><div class="t">Funil do link da bio quase parado</div><div class="b">Foram 8.354 visitas ao perfil em 30 dias e apenas 14 cliques no link da bio.</div></div>
+  </div>
+  <div class="diag-item">
+    <span class="ic" style="color:var(--dim)">ℹ️</span>
+    <div><div class="t">Audiência concentrada no Brasil e na faixa de 25 a 44 anos</div><div class="b">87,2% dos seguidores estão no Brasil e 51,8% têm entre 25 e 44 anos.</div></div>
+  </div>
+  <div class="diag-item">
+    <span class="ic" style="color:var(--dim)">ℹ️</span>
+    <div><div class="t">Anúncios puxam visualizações de não seguidores</div><div class="b">Anúncios geraram 63.728 visualizações e 75.617 visualizações vieram de não seguidores.</div></div>
+  </div>
+</section>
+
+<!-- 11. Próximos passos -->
+<section class="card">
+  <h2><span class="ico">🎯</span> Próximos passos</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>Publicar entre 18h e 21h, com prioridade para segunda e domingo, quando há mais seguidores online.</span></li>
+    <li><span class="n">2</span><span>Retomar os reels de uma tese por vídeo, com gancho nos 3 primeiros segundos.</span></li>
+    <li><span class="n">3</span><span>Colocar uma chamada clara para o link da bio nas legendas e nos stories.</span></li>
+    <li><span class="n">4</span><span>Usar enquetes e perguntas nos stories para transformar espectadores em interação.</span></li>
+    <li><span class="n">5</span><span>Focar o conteúdo no público de 25 a 44 anos de São Paulo e do Rio de Janeiro.</span></li>
+    <li><span class="n">6</span><span>Transformar os temas dos anúncios que mais geraram visualizações em conteúdo orgânico.</span></li>
+  </ol>
+</section>
+
+<!-- 12. Footer -->
 <footer>
-Dados de 5 de dezembro de 2026, lidos da conta conectada do Instagram @ricardoimp.<br>
-Esta é uma versão estática do dashboard — os números são um retrato dessa data e não se atualizam sozinhos aqui. O dashboard com atualização diária continua no Muse.
+  <p>Fonte: Instagram do @ricardoimp via conta conectada · última leitura em 05 de dez., 10:24. Janelas de 7 e 28 dias são móveis e comparadas ao período anterior equivalente.</p>
 </footer>
+
 </div>
 </body>
 </html>
